@@ -62,17 +62,19 @@ button{cursor:pointer}
 .sb{height:32px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 26px 4px;font-weight:700;font-size:13px;flex:none}
 .sb svg{width:16px;height:16px;fill:var(--ink)}
 .body{flex:1;overflow-y:auto;overflow-x:hidden;padding:12px 18px 24px;-webkit-overflow-scrolling:touch}
-@media (max-width:519px){
- .stage{padding:0;gap:0}
- .phone{width:100%;height:calc(100dvh - 46px - env(safe-area-inset-top));min-height:0;border-radius:0;padding:0;background:none;box-shadow:none}
- .screen{border-radius:0}
+/* Handy: nur die App, ganzer Bildschirm, keine Demo-Leiste und kein Ablauf */
+@media (max-width:800px),(pointer:coarse) and (max-height:520px){
+ .bar{display:none}
+ .p-guide{display:none!important}
+ .p-app{display:block!important}
+}
+@media (max-width:519px),(pointer:coarse) and (max-height:520px){
+ body{background:var(--cream)}
+ .stage{padding:0;gap:0;display:block}
+ .phone{width:100%;max-width:none;height:100dvh;min-height:0;border-radius:0;padding:0;background:none;box-shadow:none}
+ .screen{border-radius:0;padding-top:env(safe-area-inset-top)}
  .sb{display:none}
- .bw{height:calc(100dvh - 46px - env(safe-area-inset-top))!important;min-height:0!important;border-radius:0!important}
- .guide{border-radius:0!important;min-height:calc(100dvh - 46px - env(safe-area-inset-top))}
- .bar{flex-wrap:nowrap;gap:8px;padding:0 10px;height:calc(46px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);align-items:center}
- .bar .t .sub,.bar .t .tt{display:none}
- .bar .rs .l{display:none}.bar .rs .s{display:inline}
- .pane-tabs button,.bar .rs{padding:6px 11px}
+ .bw{height:100dvh!important;min-height:0!important;border-radius:0!important}
 }
 
 /* Bausteine */
